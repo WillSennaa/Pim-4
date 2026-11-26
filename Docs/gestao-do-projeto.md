@@ -77,14 +77,14 @@ As respostas possíveis a cada risco seguem as estratégias do PMBOK: **evitar**
 | ID | Risco | P | I | Exposição | Resposta | Ação | Status |
 |:---:|---|:---:|:---:|:---:|:---:|---|:---:|
 | R01 | Lacunas no modelo de dados herdado do PIM III (tabelas ausentes, cardinalidade invertida) | 5 | 3 | 🟥 15 | Mitigar | Script SQL aditivo, apenas com `ALTER TABLE ... ADD`, sem alterar o modelo original | Ocorreu — tratado |
-| R02 | Esgotamento de créditos ou suspensão dos serviços Azure | 3 | 5 | 🟥 15 | Mitigar | Uso de camadas básicas de serviço, apenas a API hospedada no App Service, acompanhamento de custos | Ativo — monitorado |
-| R03 | Atraso na documentação ABNT em relação ao prazo final | 3 | 5 | 🟥 15 | Mitigar | Desenvolvimento concluído antes, documentação tratada como etapa dedicada | Ativo |
+| R02 | Esgotamento de créditos ou suspensão dos serviços Azure | 3 | 5 | 🟥 15 | Mitigar | Uso de camadas básicas de serviço, apenas a API hospedada no App Service, acompanhamento de custos | Não ocorreu — encerrado |
+| R03 | Atraso na documentação ABNT em relação ao prazo final | 3 | 5 | 🟥 15 | Mitigar | Desenvolvimento concluído antes, documentação tratada como etapa dedicada | Não ocorreu — encerrado |
 | R04 | Falha de integração entre web, desktop, mobile e API | 3 | 4 | 🟨 12 | Evitar | API construída e validada primeiro, contrato JSON único para todos os clientes | Mitigado |
 | R05 | Indisponibilidade de integrantes ou divisão desigual de tarefas | 3 | 4 | 🟨 12 | Mitigar | Divisão do trabalho por frentes, alinhamento pelo Discord, WhatsApp e dailies | Mitigado |
 | R06 | Curva de aprendizado em tecnologias novas (.NET, React Native, Azure) | 4 | 3 | 🟨 12 | Mitigar | Desenvolvimento incremental, uma camada por vez | Mitigado |
 | R07 | Indisponibilidade do Azure SQL (banco único, sem instância local) | 2 | 4 | 🟨 8 | Aceitar | Confiança no SLA do provedor; scripts versionados permitem recriar o banco | Aceito |
 | R08 | Vazamento de credenciais (string de conexão, senhas de usuários) | 2 | 5 | 🟨 10 | Mitigar | Senhas armazenadas com hash (RNF01), segredos mantidos fora do repositório | Mitigado |
-| R09 | Falha na geração ou instalação do APK do aplicativo mobile | 3 | 3 | 🟨 9 | Mitigar | Testes de instalação em aparelho físico antes da apresentação | Ativo |
+| R09 | Falha na geração ou instalação do APK do aplicativo mobile | 3 | 3 | 🟨 9 | Mitigar | Testes de instalação em aparelho físico antes da apresentação | Não ocorreu — encerrado |
 | R10 | Perda de código ou conflitos entre versões | 2 | 4 | 🟨 8 | Mitigar | Versionamento com Git e commits frequentes no repositório | Mitigado |
 
 ### 2.3 Matriz de probabilidade × impacto
@@ -101,7 +101,7 @@ Cada célula mostra a exposição (P × I) e os riscos posicionados nela.
 
 ### 2.4 Análise
 
-Três riscos foram classificados com exposição alta. O **R01** foi o único que de fato se concretizou: as lacunas do banco herdado do PIM III apareceram durante a integração, e a resposta adotada (script aditivo) permitiu completar o modelo sem descaracterizar a modelagem já entregue. Os riscos **R02** e **R03** permanecem ativos até a entrega final, pois dependem, respectivamente, da continuidade dos serviços em nuvem e da conclusão da documentação. Os demais riscos, de exposição média, foram mitigados principalmente pela ordem de desenvolvimento adotada (API primeiro, depois os clientes) e pela estrutura de comunicação descrita na seção 1.
+Três riscos foram classificados com exposição alta. O **R01** foi o único que de fato se concretizou: as lacunas do banco herdado do PIM III apareceram durante a integração, e a resposta adotada (script aditivo) permitiu completar o modelo sem descaracterizar a modelagem já entregue. Os riscos **R02** e **R03**, que dependiam, respectivamente, da continuidade dos serviços em nuvem e da conclusão da documentação, foram monitorados até a entrega final e não se concretizaram; com a apresentação e aprovação do projeto pela banca em 26/11/2026, todos os riscos foram encerrados. Os demais riscos, de exposição média, foram mitigados principalmente pela ordem de desenvolvimento adotada (API primeiro, depois os clientes) e pela estrutura de comunicação descrita na seção 1.
 
 ---
 
